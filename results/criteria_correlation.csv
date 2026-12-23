@@ -1,0 +1,5 @@
+,benefit without fishing,protected area,fishing effort,distance to the coast
+benefit without fishing,1.0,0.02,-0.09,-0.48
+protected area,0.02,1.0,-0.11,0.31
+fishing effort,-0.09,-0.11,1.0,-0.13
+distance to the coast,-0.48,0.31,-0.13,1.0

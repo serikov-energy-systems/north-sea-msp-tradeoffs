@@ -1,0 +1,8 @@
+check,own,reference,difference_pct
+"area DEU km2, zone without clipping against Marine Regions",56830.36,56831.0,-0.001
+"area NLD km2, zone without clipping against Marine Regions",64289.527,64292.0,-0.004
+"area DNK km2, zone without clipping against Marine Regions",104223.429,104229.0,-0.005
+"area DEU km2, cells against clipped zone",33800.0,33965.614,-0.488
+"area NLD km2, cells against clipped zone",22900.0,22822.937,0.338
+"area DNK km2, cells against clipped zone",51700.0,51904.847,-0.395
+"fishing effort of polygons inside the cells, moved",105905.434,105905.434,0.0

@@ -1,0 +1,103 @@
+{
+ "points_sea": 30,
+ "leave_one_out_mae_cf": 0.00684296773573704,
+ "reference_plant": {
+  "capex": 2.3932,
+  "lcoe_35_at_4550_h": 39.51735292371125,
+  "lcoe_7_at_4550_h": 53.305904589624454
+ },
+ "price_2020": 65.0,
+ "climate_above_ets_eur_mwh": 66.8225806451613,
+ "fish_value": 414.900090472984,
+ "horns_rev_2": {
+  "model": 0.4988224292121664,
+  "measured": 0.48
+ },
+ "wind_correction": 0.9622662733071279,
+ "full_load_hours_mean": 4742.076637151615,
+ "full_load_hours_catalogue": 4550,
+ "cells": 992,
+ "investor_positive_share": 0.6733870967741935,
+ "society_positive_share": {
+  "2": 1.0,
+  "3": 1.0,
+  "4": 1.0
+ },
+ "fishing_loss_share_of_npv_pct": 0.03099898807625265,
+ "sensitivity": {
+  "no climate benefit": {
+   "mean_npv": 2.1828134785034474,
+   "positive_share": 1.0,
+   "rank_correlation": 0.9779240874723698
+  },
+  "low displacement 0.1": {
+   "mean_npv": 4.253128380062014,
+   "positive_share": 1.0,
+   "rank_correlation": 0.9910866126686816
+  },
+  "DC from 80 km": {
+   "mean_npv": 8.329579794632672,
+   "positive_share": 1.0,
+   "rank_correlation": 0.9705589266462191
+  },
+  "DC from 150 km": {
+   "mean_npv": 8.442396553233044,
+   "positive_share": 1.0,
+   "rank_correlation": 0.9766820102292824
+  },
+  "floating from 50 m": {
+   "mean_npv": 8.295592733659644,
+   "positive_share": 1.0,
+   "rank_correlation": 0.9180681390284711
+  },
+  "depth and distance slope x2": {
+   "mean_npv": 7.915004710818365,
+   "positive_share": 1.0,
+   "rank_correlation": 0.9800166708445398
+  }
+ },
+ "assumptions": {
+  "turbine": 0.9306,
+  "development": 0.1684,
+  "array": 0.0421,
+  "depth_m": [
+   15.0,
+   30.0,
+   40.0
+  ],
+  "foundation": [
+   0.3791,
+   0.4136,
+   0.4481
+  ],
+  "floating": 1.6037,
+  "floating_from": 60.0,
+  "ac_station": 0.5737,
+  "ac_near": [
+   15.0,
+   0.0883
+  ],
+  "ac_far": [
+   60.0,
+   0.2648
+  ],
+  "dc_station": 1.0591,
+  "dc_cable": [
+   175.0,
+   0.5737
+  ],
+  "dc_from": 120.0,
+  "fixed_om": 34000.0,
+  "variable_om": 3.4467,
+  "life": 30,
+  "deflator": 1.24,
+  "price_2025": 80.6,
+  "ets_2025": 73.8,
+  "climate_2025": 350.0,
+  "displaced": 0.3,
+  "density": 5.0,
+  "fish_value": 414.900090472984,
+  "depth_slope": 1.0,
+  "distance_slope": 1.0
+ }
+}

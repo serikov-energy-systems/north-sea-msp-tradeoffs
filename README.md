@@ -1,0 +1,95 @@
+# Where to build offshore wind when the aims compete
+
+Offshore wind, protected areas and bottom trawling want the same sea. This study covers the German, Dutch and Danish waters of the eastern North Sea (3 to 9° E, 54 to 58° N) in 1,084 cells of 10 x 10 km and asks two questions: how much room do different rules leave, and which sites stay good whatever weight one gives to money, nature, fishing and the coast?
+
+![Net benefit, fishing effort and robust sites](figures/map.png)
+
+*Right: red lines are the wind zones of the maritime spatial plans, the black line surrounds the robust sites.*
+
+## Results
+
+**1. The rules decide the room** (`results/capacity.csv`; GW at an assumed 5 MW per km²)
+
+| Rule | Germany | Netherlands | Denmark |
+|---|---|---|---|
+| R1: outside existing farms and military areas | 114 | 111 | 243 |
+| R2: R1 and outside Natura 2000 | 83 | 84 | 213 |
+| R3: only wind zones of the spatial plan, minus existing farms and military areas | 21 | 3 | 130 |
+
+R2 and R3 are different rules and not two degrees of strictness: a plan zone may lie in a protected area. The Danish plan reserves most of its western waters; for the Netherlands only the part north of 54° N is counted, where few zones lie.
+
+**2. Cost and benefit** (`results/economy.json`, `results/economy_cells.csv`; EUR of 2020, plant of 2030)
+
+- Cost of electricity at 7%: 59 EUR/MWh on average, 49 to 69 in the middle 80% of the cells.
+- An investor who lives from the market alone gets a positive net present value in 67% of the cells.
+- For society every cell is positive at 2, 3 and 4%. The absolute value rests on two assumptions: each MWh displaces 0.30 t of CO2, and a tonne costs 350 EUR (German Environment Agency). Without any climate benefit the mean falls from 8.4 to 2.2 million EUR per MW, and the order of the cells hardly changes (rank correlation 0.98).
+- Lost fishing income is small next to these amounts: 133 EUR per MW and year on average, 0.03% of the benefit. A cost-benefit analysis therefore says nothing about fishing, although for a single port the loss can matter. This is the reason for step 3.
+
+**3. Sites that stay good** (`results/mcda.json`, `results/robust_sensitivity.csv`)
+
+Four criteria (net benefit without fishing, protected area, fishing effort, distance to the coast), 5,000 random weight sets, two methods. A cell is robust if it is among the best 10% in at least 80% of the weight sets with both methods.
+
+- 27 cells are robust, all in Danish waters west of Jutland, room for 13.5 GW. The water there is 35 m deep on average, the shore 66 km away, there is no protected area and fishing effort is a third of the mean.
+- About half of that room (7.0 GW) lies in wind zones of the Danish plan. The rest is a corridor between the zones that the plan leaves open for other uses not contained in these criteria, for instance shipping.
+- 58% of the cells never reach the best 10%.
+- The two methods agree well (Kendall correlation 0.88). Leaving out the net benefit or the protected areas changes the ranking most.
+
+| Changed assumption | Robust cells | Of these in the base set |
+|---|---|---|
+| Direct current from 80 or 150 km instead of 120 km | 31 / 25 | 22 / 25 |
+| Floating foundations from 50 m instead of 60 m | 27 | 27 |
+| No climate benefit | 24 | 22 |
+| Depth and distance cost twice as steep | 24 | 22 |
+| Fishing effort of 2015 to 2018 | 25 | 21 |
+| Coast affected up to 25 km / 100 km instead of 50 km | 42 / 9 | 23 / 5 |
+| Cells compared inside Germany / the Netherlands / Denmark only | 9 / 1 / 12 | 0 / 0 / 12 |
+
+Two warnings follow. The result is most sensitive to how far the coast is thought to be affected, a question of values and not of technology. And the common ranking favours one country: each country plans for itself, and inside German waters nine other cells are robust.
+
+## Method
+
+| Step | Content |
+|---|---|
+| Cells | centre inside an exclusive economic zone; shares are cut from the polygons, overlaps count once |
+| Checks | area of the zones within 0.01% of Marine Regions, cells within 0.5% of the clipped zones, fishing effort kept when moved (`results/grid_checks.csv`) |
+| Wind | ERA5 at 100 m, 2015 to 2024, generic power curve (320 W/m², 170 m), 15% losses assumed. The same chain gives 49.9% for the farm Horns Rev II, measured are 48.0%; all cells are corrected by this factor. The result, 4,740 full-load hours on average, is still 4% above the 4,550 of the catalogue |
+| Investment | Danish Energy Agency. The base plant stands in 30 m of water 60 km from the shore; only differences to it are added, with slopes from the four plants of the catalogue. Direct current from 120 km and floating foundations from 60 m are assumed |
+| Electricity | 80.6 EUR/MWh, German market value of offshore wind in 2025, for all three countries |
+| CO2 | the electricity price already contains the ETS price, so only the part of the climate cost above it is added |
+| Fishing | gross value added per km² in three Dutch areas against the effort there: 415 EUR per MW hour (224 to 1,029 in single areas). All bottom trawling in a farm is taken as lost and not moved elsewhere |
+| Nature | gets no price, it appears only as a criterion |
+| Coast | farther is better up to 50 km (assumed) |
+
+Double counting is avoided in two places: fishing is removed from the net benefit when it is a criterion of its own, and the ETS price is not counted twice (tests).
+
+## Limits
+
+- The eastern part of the North Sea only. British and Norwegian waters are not in the source of the spatial plans.
+- No shipping, cables, birds in flight or wakes between farms. Rows of neighbouring farms would lower the yield of the robust area.
+- Fishing effort covers bottom trawls of vessels above 12 m; small coastal boats are missing.
+- Land borders for the cable length are simplified. No grid costs on land.
+- A screening study, not an assessment of a real site or a legal opinion on a plan. Jobs and value added by country and a plan under uncertain rules are the next steps.
+
+## Run
+
+```bash
+pip install -e ".[dev]"
+bash run_all.sh      # downloads about 60 MB and 35 ERA5 points
+pytest
+```
+
+## Data
+
+| Data | Source |
+|---|---|
+| Wind farms, spatial plans, military areas, Natura 2000, fishing effort (ICES) | EMODnet Human Activities |
+| Depth | EMODnet Bathymetry |
+| Exclusive economic zones | Marine Regions, Flanders Marine Institute, CC BY 4.0 |
+| Wind | ERA5, Copernicus Climate Change Service, through Open-Meteo |
+| Cost | Danish Energy Agency, Technology Data for Generation of Electricity and District Heating |
+| Climate cost | Umweltbundesamt, recommended 350 EUR (2025) per tonne for emissions in 2026, 1% time preference |
+| Market value of offshore wind | Deutsche WindGuard, Status of Offshore Wind Energy Development in Germany, first half of 2026 |
+| Fishing income per km² | Wageningen Economic Research, report 2021-038, appendix 2 |
+| Horns Rev II | energynumbers.info, to the end of 2018 |
+
+Code: MIT.

@@ -1,0 +1,12 @@
+case,robust,same_as_base
+direct current from 80 km,31,22
+direct current from 150 km,25,25
+floating from 50 m,27,27
+no climate benefit,24,22
+depth and distance slopes doubled,24,22
+coast matters to 25 km,42,23
+coast matters to 100 km,9,5
+fishing effort 2015-2018,25,21
+ranked inside DEU only (256 cells),9,0
+ranked inside NLD only (229 cells),1,0
+ranked inside DNK only (507 cells),12,12

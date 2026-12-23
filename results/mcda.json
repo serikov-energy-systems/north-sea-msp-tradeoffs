@@ -1,0 +1,46 @@
+{
+ "cells": 992,
+ "robust_cells": 27,
+ "robust_sum_only": 38,
+ "robust_topsis_only": 27,
+ "robust_by_country": {
+  "DNK": 27
+ },
+ "max_frequency": 0.9994,
+ "never_in_top": 0.5756048387096774,
+ "kendall_methods_mean": 0.8806325477686273,
+ "kendall_methods_min": 0.7285732886299273,
+ "kendall_without_criterion": {
+  "benefit without fishing": 0.6089075876436314,
+  "protected area": 0.6551341102177664,
+  "fishing effort": 0.8109680674457211,
+  "distance to the coast": 0.7968612675368639
+ },
+ "robust_with_effort_2015_2018": 26,
+ "robust_gw": 13.5,
+ "robust_gw_in_plan_zone": 6.974197097877706,
+ "robust_share_in_plan_zone": 0.5925925925925926,
+ "robust_share_planned_farm": 0.5925925925925926,
+ "plan_zone_mean_frequency": 0.15752507042253522,
+ "outside_plan_mean_frequency": 0.06919717425431711,
+ "robust_mean": {
+  "cf": 0.558,
+  "depth": 34.623,
+  "own_coast_km": 65.705,
+  "coast_km": 65.705,
+  "effort": 0.589,
+  "npv_no_fishing": 9.201,
+  "lcoe7": 50.494,
+  "protected": 0.0
+ },
+ "all_mean": {
+  "cf": 0.541,
+  "depth": 39.066,
+  "own_coast_km": 119.699,
+  "coast_km": 117.482,
+  "effort": 1.6,
+  "npv_no_fishing": 8.394,
+  "lcoe7": 59.439,
+  "protected": 0.282
+ }
+}
