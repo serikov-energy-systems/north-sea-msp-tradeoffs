@@ -71,3 +71,29 @@ def test_rules_are_nested_where_they_should_be():
     import pandas as pd
     r = pd.read_csv(f)
     assert (r.r1 >= r.r2 - 1e-9).all() and (r.r1 >= r.r3 - 1e-9).all() and r[["r1", "r2", "r3"]].min().min() >= 0 and r.r1.max() <= 1
+
+
+def toy():
+    from seatradeoffs import plan as P
+    # cell 0 is best but closed by the second rule; cells 1 and 2 stay open
+    return P.Problem(cap=np.array([10.0, 10, 10]), open_=np.array([[1.0, 1, 1], [0, 1, 1]]), value=np.array([[9.0, 8.8, 5], [9.0, 8.8, 5]]), rule=np.array([0, 1]), late=1.0, sunk=.5, target=10.0)
+
+
+def test_plan_avoids_a_site_that_may_be_closed_and_information_has_a_value():
+    from seatradeoffs import plan as P
+    p = toy()
+    r = P.solve(p)
+    np.testing.assert_allclose(r["x"], [0, 10, 0], atol=1e-6)
+    best = np.array([P.solve(p, [s])["value"][0] for s in (0, 1)])
+    np.testing.assert_allclose(best, [90, 88])
+    v = P.evaluate(p, r["x"])
+    assert (best - v >= -1e-6).all() and best.mean() - v.mean() == pytest.approx(1.0)
+    np.testing.assert_allclose(P.evaluate(p, np.array([10.0, 0, 0])), [90, 78 - 5], atol=1e-4)
+    m = P.solve(p, mode="minimax", best=best)["x"]
+    assert (best - P.evaluate(p, m)).max() <= (best - v).max() + 1e-6
+
+
+def test_a_block_of_nine_cells_takes_the_area_of_five():
+    from seatradeoffs import plan as P
+    p = P.Problem(cap=np.full(12, .5), open_=np.ones((1, 12)), value=np.r_[np.full(9, 9.0), np.full(3, 1.0)][None], rule=np.array([0]), blocks=[np.arange(9)], target=3.0)
+    assert P.solve(p)["x"][:9].sum() == pytest.approx(2.5)
