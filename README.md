@@ -67,7 +67,7 @@ Sites for 10 GW are chosen under R1. Later one of the three rules becomes bindin
 
 **5. Work and value added** (`results/jobs.csv`)
 
-Gross figures for the plan that is best on average: about 94,500 years of direct full-time work over the life of the farms, half of it for turbines and foundations and a fifth for 25 years of operation. If between 35% and 57% of the contracts stay in the country, that is 33,000 to 54,000 years of work and a domestic product of 13 to 26 billion EUR. The lost gross value added of bottom trawling is 3.5 million EUR a year.
+Gross figures for the plan that is best on average: about 94,500 years of direct full-time work over the life of the farms, more than half of it for turbines, foundations and other parts and a fifth for 25 years of operation. If between 35% and 57% of the contracts stay in the country, that is 33,000 to 54,000 years of work and a domestic product of 13 to 26 billion EUR. The lost gross value added of bottom trawling is 3.5 million EUR a year.
 
 The coefficients come from one Danish industry study (QBIS 2020, tables 4 and 5, farm of 1 GW built in 2022); the two shares are its values for a farm abroad and at home. They are gross: people who would otherwise work elsewhere are not subtracted. All of it falls to Denmark because the plan does.
 
